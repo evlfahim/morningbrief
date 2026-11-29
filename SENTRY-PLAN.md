@@ -26,7 +26,7 @@ Core logic (ingestion, scoring, plan generation) lives in a separate module from
 ## Steps
 - [x] 1. Set up repo with package.json, TypeScript, vitest, and a sample data folder
 - [x] 2. Implement calendar ingestion (ICS/JSON) with tests
-- [ ] 3. Implement git ingestion (log, branches, PRs) with tests
+- [x] 3. Implement git ingestion (log, branches, PRs) with tests
 - [ ] 4. Implement notes and focus-log ingestion with tests
 - [ ] 5. Build the briefing engine: merge sources, score items, detect conflicts and overdue actions
 - [ ] 6. Generate the actionable plan section (top 3-5 actions with reasons)
