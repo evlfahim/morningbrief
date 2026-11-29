@@ -35,4 +35,4 @@ Core logic (ingestion, scoring, plan generation) lives in a separate module from
 - [x] 9. Add CLI entry point: `morningbrief generate`
 - [x] 10. Add sample data and a demo run
 - [x] 11. Add tests for plan generation and HTML rendering
-- [ ] 12. Write README with run instructions and plugin-wrapping notes
+- [x] 12. Write README with run instructions and plugin-wrapping notes
