@@ -1,3 +1,5 @@
 export const VERSION = '0.1.0';
 export * from './calendar.js';
 export * from './git.js';
+export * from './notes.js';
+export * from './focus.js';
