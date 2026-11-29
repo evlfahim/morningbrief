@@ -1,0 +1,4 @@
+[
+  { "date": "2025-01-06", "task": "Briefing engine", "minutes": 45, "planned": 90, "done": false },
+  { "date": "2025-01-05", "task": "Inbox triage", "minutes": 30, "planned": 30, "done": true }
+]

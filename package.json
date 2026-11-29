@@ -1,0 +1,20 @@
+{
+  "name": "morningbrief",
+  "version": "0.1.0",
+  "description": "Offline, local-first daily briefing: calendar, git, notes and focus logs into one actionable page",
+  "type": "module",
+  "bin": {
+    "morningbrief": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run build && node dist/cli.js generate --data sample"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -24,7 +24,7 @@ TypeScript/Node (or Python) CLI + single-file HTML renderer, no external service
 Core logic (ingestion, scoring, plan generation) lives in a separate module from the HTML/UI layer, so it can be wrapped as an Obsidian plugin or a Codex skill later
 
 ## Steps
-- [ ] 1. Set up repo with package.json, TypeScript, vitest, and a sample data folder
+- [x] 1. Set up repo with package.json, TypeScript, vitest, and a sample data folder
 - [ ] 2. Implement calendar ingestion (ICS/JSON) with tests
 - [ ] 3. Implement git ingestion (log, branches, PRs) with tests
 - [ ] 4. Implement notes and focus-log ingestion with tests
