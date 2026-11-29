@@ -5,3 +5,4 @@ export * from './notes.js';
 export * from './focus.js';
 export * from './engine.js';
 export * from './plan.js';
+export * from './html.js';
