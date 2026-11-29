@@ -79,3 +79,20 @@ describe('generatePlan edge cases', () => {
     expect(plan.some((p) => p.title.startsWith('Calendar conflict'))).toBe(true);
   });
 });
+
+describe('reasonFor per-kind reasons', () => {
+  it('produces kind-specific reasons', () => {
+    const notes: NoteItem[] = [
+      { text: 'Finish report', done: false, due: new Date(2026, 10, 25), file: 'a.md', line: 1 },
+    ];
+    const focus: FocusEntry[] = [
+      { date: '2026-11-30', task: 'Deep work', minutes: 30, planned: 90 },
+    ];
+    const briefing = buildBriefing({ date: today, calendar: [], gitRepos: [], notes, focus });
+    const plan = generatePlan(briefing);
+    const note = plan.find((p) => p.kind === 'note');
+    const foc = plan.find((p) => p.kind === 'focus');
+    expect(note?.reason).toMatch(/^Overdue note/);
+    expect(foc?.reason).toMatch(/^Focus block short of plan/);
+  });
+});

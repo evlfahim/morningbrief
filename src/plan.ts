@@ -27,18 +27,21 @@ export function generatePlan(briefing: Briefing, maxItems = 5): PlanAction[] {
   }));
 }
 
+/** Derive a human-readable, kind-specific reason for a scored item. */
 function reasonFor(item: ScoredItem): string {
   switch (item.kind) {
     case 'note':
-      return item.detail;
+      return `Overdue note — ${item.detail}`;
     case 'pr':
-      return item.detail;
+      return `Open PR — ${item.detail}`;
     case 'focus':
-      return item.detail;
+      return `Focus block short of plan — ${item.detail}`;
     case 'calendar':
-      return item.detail;
+      return item.title.startsWith('Calendar conflict')
+        ? `Schedule conflict — ${item.detail}`
+        : `Today's event — ${item.detail}`;
     case 'git':
-      return item.detail;
+      return `Unpushed branch — ${item.title} (${item.detail})`;
     default:
       return item.detail;
   }
