@@ -6,7 +6,7 @@ function fmtTime(d: Date): string {
 }
 
 function mdEscape(s: string): string {
-  return s.replace(/([\\`*_{}[\]()#+\-.!|>])/g, '\\$1');
+  return s.replace(/([\\`*_{}[\]()#|>])/g, '\\$1');
 }
 
 function itemLine(item: ScoredItem): string {

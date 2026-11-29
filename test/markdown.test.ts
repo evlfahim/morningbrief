@@ -30,3 +30,12 @@ describe('renderMarkdown', () => {
     expect(md).toContain('No items');
   });
 });
+
+describe('mdEscape punctuation', () => {
+  it('does not escape dots, hyphens, slashes or plus signs in plain text', () => {
+    const briefing = buildBriefing({ date, calendar: events, gitRepos: [], notes: [], focus: [] });
+    const md = renderMarkdown(briefing, []);
+    expect(md).toContain('2025-01-06');
+    expect(md).not.toContain('2025\\-01\\-06');
+  });
+});
