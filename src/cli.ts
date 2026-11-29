@@ -20,15 +20,21 @@ interface CliOptions {
 
 function parseArgs(argv: string[]): CliOptions {
   const opts: CliOptions = { dataDir: 'sample', outDir: 'briefing', repos: [], help: false };
+  const takeValue = (flag: string, i: number): string => {
+    const v = argv[i + 1];
+    if (v === undefined || v.startsWith('--')) throw new Error(`missing value for ${flag}`);
+    return v;
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--data' || a === '-d') opts.dataDir = argv[++i];
-    else if (a === '--out' || a === '-o') opts.outDir = argv[++i];
+    if (a === '--data' || a === '-d') { opts.dataDir = takeValue('--data', i); i++; }
+    else if (a === '--out' || a === '-o') { opts.outDir = takeValue('--out', i); i++; }
     else if (a === '--date') {
-      const d = new Date(argv[++i] + 'T00:00:00');
+      const v = takeValue('--date', i); i++;
+      const d = new Date(v + 'T00:00:00');
       if (isNaN(d.getTime())) throw new Error('Invalid --date (expected YYYY-MM-DD)');
       opts.date = d;
-    } else if (a === '--repo') opts.repos.push(argv[++i]);
+    } else if (a === '--repo') { opts.repos.push(takeValue('--repo', i)); i++; }
     else if (a === '--help' || a === '-h') opts.help = true;
     else throw new Error(`Unknown argument: ${a}`);
   }
