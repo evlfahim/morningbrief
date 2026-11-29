@@ -29,3 +29,7 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+# demo output and generated sample repo
+briefing/
+sample/repo/
+sample/repo-remote.git/

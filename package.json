@@ -10,7 +10,7 @@
     "build": "tsc",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "demo": "npm run build && node dist/cli.js generate --data sample"
+    "demo": "npm run build && node scripts/ensure-sample-repo.mjs && node dist/cli.js generate --data sample --date 2025-01-06 --repo sample/repo"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

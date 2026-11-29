@@ -33,6 +33,6 @@ Core logic (ingestion, scoring, plan generation) lives in a separate module from
 - [x] 7. Render single-file HTML briefing (search, theme toggle, plan section)
 - [x] 8. Render Markdown output alongside HTML
 - [x] 9. Add CLI entry point: `morningbrief generate`
-- [ ] 10. Add sample data and a demo run
+- [x] 10. Add sample data and a demo run
 - [ ] 11. Add tests for plan generation and HTML rendering
 - [ ] 12. Write README with run instructions and plugin-wrapping notes
