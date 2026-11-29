@@ -32,3 +32,50 @@ describe('generatePlan', () => {
     expect(plan.length).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('generatePlan edge cases', () => {
+  it('returns empty plan for an empty briefing', () => {
+    const briefing = buildBriefing({ date: today, calendar: [], gitRepos: [], notes: [], focus: [] });
+    expect(generatePlan(briefing)).toEqual([]);
+  });
+
+  it('respects maxItems and never exceeds 5', () => {
+    const notes = Array.from({ length: 8 }, (_, i) => ({
+      text: `Note ${i}`, done: false, due: new Date(2026, 10, 20 + i), file: 'f.md', line: i + 1,
+    }));
+    const briefing = buildBriefing({ date: today, calendar: [], gitRepos: [], notes, focus: [] });
+    expect(generatePlan(briefing, 3).length).toBeLessThanOrEqual(3);
+    expect(generatePlan(briefing, 99).length).toBeLessThanOrEqual(5);
+  });
+
+  it('ranks actions in descending score order with sequential ranks', () => {
+    const notes = [
+      { text: 'Old note', done: false, due: new Date(2026, 10, 1), file: 'a.md', line: 1 },
+      { text: 'Recent note', done: false, due: new Date(2026, 10, 28), file: 'b.md', line: 2 },
+    ];
+    const briefing = buildBriefing({ date: today, calendar: [], gitRepos: [], notes, focus: [] });
+    const plan = generatePlan(briefing);
+    for (let i = 0; i < plan.length; i++) {
+      expect(plan[i].rank).toBe(i + 1);
+      if (i > 0) expect(plan[i - 1].score).toBeGreaterThanOrEqual(plan[i].score);
+    }
+  });
+
+  it('drops plain calendar reminders when actionable items exist', () => {
+    const ev: CalendarEvent = { title: 'Standup', start: new Date(2026, 10, 30, 10), end: new Date(2026, 10, 30, 10, 30) };
+    const notes: NoteItem[] = [
+      { text: 'Overdue', done: false, due: new Date(2026, 10, 20), file: 'a.md', line: 1 },
+    ];
+    const briefing = buildBriefing({ date: today, calendar: [ev], gitRepos: [], notes, focus: [] });
+    const plan = generatePlan(briefing);
+    expect(plan.every((p) => p.kind !== 'calendar')).toBe(true);
+  });
+
+  it('keeps calendar conflicts in the plan', () => {
+    const ev1: CalendarEvent = { title: 'A', start: new Date(2026, 10, 30, 9), end: new Date(2026, 10, 30, 10, 30) };
+    const ev2: CalendarEvent = { title: 'B', start: new Date(2026, 10, 30, 10), end: new Date(2026, 10, 30, 11) };
+    const briefing = buildBriefing({ date: today, calendar: [ev1, ev2], gitRepos: [], notes: [], focus: [] });
+    const plan = generatePlan(briefing);
+    expect(plan.some((p) => p.title.startsWith('Calendar conflict'))).toBe(true);
+  });
+});
