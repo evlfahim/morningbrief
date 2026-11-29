@@ -28,7 +28,7 @@ Core logic (ingestion, scoring, plan generation) lives in a separate module from
 - [x] 2. Implement calendar ingestion (ICS/JSON) with tests
 - [x] 3. Implement git ingestion (log, branches, PRs) with tests
 - [x] 4. Implement notes and focus-log ingestion with tests
-- [ ] 5. Build the briefing engine: merge sources, score items, detect conflicts and overdue actions
+- [x] 5. Build the briefing engine: merge sources, score items, detect conflicts and overdue actions
 - [ ] 6. Generate the actionable plan section (top 3-5 actions with reasons)
 - [ ] 7. Render single-file HTML briefing (search, theme toggle, plan section)
 - [ ] 8. Render Markdown output alongside HTML

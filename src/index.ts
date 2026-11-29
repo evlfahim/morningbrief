@@ -3,3 +3,4 @@ export * from './calendar.js';
 export * from './git.js';
 export * from './notes.js';
 export * from './focus.js';
+export * from './engine.js';
