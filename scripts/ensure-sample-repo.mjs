@@ -8,7 +8,16 @@ const repo = join(root, 'sample', 'repo');
 const remote = join(root, 'sample', 'repo-remote.git');
 if (existsSync(join(repo, '.git'))) process.exit(0);
 
-const git = (args, cwd = repo) => execFileSync('git', args, { cwd, stdio: 'ignore' });
+// Stale remote from a previous partial run: recreate it too.
+import { rmSync } from 'node:fs';
+if (existsSync(remote)) rmSync(remote, { recursive: true, force: true });
+
+const FIXED_DATE = '2025-01-05T10:00:00Z';
+const git = (args, cwd = repo) => execFileSync('git', args, {
+  cwd,
+  stdio: 'ignore',
+  env: { ...process.env, GIT_AUTHOR_DATE: FIXED_DATE, GIT_COMMITTER_DATE: FIXED_DATE },
+});
 
 mkdirSync(repo, { recursive: true });
 git(['init', '-q']);

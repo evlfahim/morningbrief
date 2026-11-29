@@ -39,4 +39,4 @@ Core logic (ingestion, scoring, plan generation) lives in a separate module from
 - [x] 13. Validate flag values in cli.ts and exit 1 with a clear 'missing value for --<flag>' message
 - [x] 14. Fix Markdown renderer to not escape punctuation (e.g. dots/hyphens/slashes) in plain text
 - [x] 15. Implement per-kind reasonFor() in plan.ts (overdue note, open PR, focus block, conflict, unpushed branch)
-- [ ] 16. Make demo/default run deterministic (pin --date in npm run demo) so briefing/ output is stable
+- [x] 16. Make demo/default run deterministic (pin --date in npm run demo) so briefing/ output is stable
