@@ -31,7 +31,7 @@ Core logic (ingestion, scoring, plan generation) lives in a separate module from
 - [x] 5. Build the briefing engine: merge sources, score items, detect conflicts and overdue actions
 - [x] 6. Generate the actionable plan section (top 3-5 actions with reasons)
 - [x] 7. Render single-file HTML briefing (search, theme toggle, plan section)
-- [ ] 8. Render Markdown output alongside HTML
+- [x] 8. Render Markdown output alongside HTML
 - [ ] 9. Add CLI entry point: `morningbrief generate`
 - [ ] 10. Add sample data and a demo run
 - [ ] 11. Add tests for plan generation and HTML rendering
